@@ -4,7 +4,7 @@
     "@primer/octicons": "19.44.0",
     "@resvg/resvg-js": "2.6.2",
     "dompurify": "^3.5.1",
-    "esbuild": "^0.27.7",
+    "esbuild": "^0.28.1",
     "marked": "^17.0.6"
   }
 }
