@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "@gitlab/svgs": "3.177.0",
+    "@primer/octicons": "19.44.0",
+    "@resvg/resvg-js": "2.6.2",
+    "dompurify": "^3.5.1",
+    "esbuild": "^0.27.7",
+    "marked": "^17.0.6"
+  }
+}

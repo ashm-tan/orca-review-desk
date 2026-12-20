@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review Desk</title>
+<link rel="stylesheet" href="./panel.css">
+<link rel="stylesheet" href="./review.css">
+<link rel="stylesheet" href="./review-content.css">
+<link rel="stylesheet" href="./plan.css">
+</head>
+<body>
+<header class="top">
+  <h1>Inbox</h1>
+  <div id="sources" class="switch" role="group" aria-label="Platform">
+    <button data-key="github" title="GitHub" aria-label="GitHub" data-icon="mark-github"></button>
+    <button data-key="gitlab" title="GitLab" aria-label="GitLab" data-icon="gitlab"></button>
+  </div>
+  <label class="picker project-picker">
+    <span data-icon="repo"></span><span id="project-name">All projects</span><span data-icon="chevron-down"></span>
+    <select id="project" aria-label="Select project"></select>
+  </label>
+  <div class="spacer"></div>
+  <span class="stamp" id="time"></span>
+  <button id="refresh" title="Refresh this platform" aria-label="Refresh this platform" data-icon="sync"></button>
+  <button id="open-desk" title="Open Review Desk in a tab" aria-label="Open Review Desk in a tab" hidden>
+    <img src="./vendor/desk.png" width="18" height="18" alt="">
+  </button>
+  <span class="account"><span class="avatar" id="avatar"></span><span id="user"></span></span>
+</header>
+<div class="desk">
+  <aside class="rail">
+    <div class="rail-title" id="platform"></div>
+    <div id="kind" class="rail-items" role="group" aria-label="Category">
+      <button data-key="work"><span data-icon="issue-opened"></span><span class="label"></span><b></b></button>
+      <button data-key="reviews"><span id="review-icon"></span><span class="label"></span><b></b></button>
+    </div>
+    <div class="rail-title divide">Filter by role</div>
+    <div id="roles" class="rail-items" role="group" aria-label="Filter by role">
+      <button data-key="all"><span data-icon="inbox"></span><span class="label">All</span><b></b></button>
+      <button data-key="assigned"><span data-icon="person"></span><span class="label">Assigned to me</span><span class="short-role" aria-hidden="true">Assigned</span><b></b></button>
+      <button data-key="created"><span data-icon="pencil"></span><span class="label">Created by me</span><span class="short-role" aria-hidden="true">Created</span><b></b></button>
+      <button data-key="mentioned"><span data-icon="mention"></span><span class="label">Mentions</span><b></b></button>
+      <button data-key="review" hidden><span data-icon="eye"></span><span class="label">Review requests</span><span class="short-role" aria-hidden="true">Review</span><b></b></button>
+    </div>
+    <div class="spacer"></div>
+    <button class="setup-button" aria-haspopup="dialog"><span data-icon="workflow"></span>Setup</button>
+    <div class="rail-foot"><span data-icon="clock"></span>Refreshes every 5 min</div>
+  </aside>
+  <div class="content">
+    <div class="toolbar">
+      <div class="heading"><h2 id="title"></h2><b id="summary" aria-live="polite"></b></div>
+      <label class="query"><span data-icon="search"></span>
+        <input id="search" type="search" placeholder="Search title, ID, or author" aria-label="Search">
+        <kbd>/</kbd>
+      </label>
+      <label class="picker type-picker"><span data-icon="filter"></span><span id="type-name"></span><span data-icon="chevron-down"></span>
+        <select id="type" aria-label="Filter by type"></select>
+      </label>
+      <div id="view" class="switch" role="group" aria-label="View">
+        <button data-key="list" data-icon="list-unordered" title="List" aria-label="List"></button>
+        <button data-key="board" data-icon="project" title="Board" aria-label="Board"></button>
+      </div>
+    </div>
+    <div id="activity" role="group" aria-label="Unread comments and CI/CD filters"></div>
+    <div id="errors" role="alert" hidden></div>
+    <div id="columns" class="row-grid">
+      <span>Title / Project</span><span class="state-col">Status</span><span class="author-col">Author</span>
+      <button id="sort" title="Reverse sort order">Updated<span data-icon="sort-desc"></span></button>
+    </div>
+    <nav class="jumps" aria-label="Jump to column"></nav>
+    <main aria-label="Results"></main>
+  </div>
+</div>
+<footer><span id="compact-status" class="clip"></span><button id="reset" hidden>Clear filters</button><button class="setup-button" aria-haspopup="dialog">Setup</button></footer>
+<dialog id="setup" aria-labelledby="setup-title">
+  <div class="bar"><h2 id="setup-title">Review Desk setup</h2><button id="setup-close" aria-label="Close setup" data-icon="x"></button></div>
+  <p>Connect either platform using its CLI. Existing sign-ins are reused.</p>
+  <div id="environment" aria-live="polite"></div>
+  <p id="setup-notice" role="status"></p>
+  <p>Set CLI paths, WSL distribution and the review agent in Orca Settings → Plugins → Review Desk.</p>
+  <div class="bar"><button id="setup-recheck">Recheck tools</button><button id="setup-done">Done</button></div>
+</dialog>
+<article id="mr" hidden></article>
+<script type="module" src="./panel.js"></script>
+</body>
+</html>

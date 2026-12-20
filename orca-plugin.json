@@ -1,0 +1,160 @@
+{
+  "manifestVersion": 2,
+  "id": "review-desk",
+  "name": "Review Desk for GitLab & GitHub",
+  "version": "1.10.2",
+  "description": "Triage GitLab merge requests, GitHub pull requests and issues across projects. Follow unread discussions, check CI and explore Terraform plan summaries in Orca.",
+  "license": "MIT",
+  "repository": "https://github.com/ashm-tan/orca-review-desk",
+  "homepage": "https://github.com/ashm-tan/orca-review-desk#readme",
+  "engines": {
+    "orca": ">=1.4.274"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "capabilities": [
+    { "kind": "workspace:read" },
+    { "kind": "workspace:write" },
+    { "kind": "storage:own" },
+    { "kind": "settings:own" },
+    { "kind": "agent:launch" }
+  ],
+  "main": "src/worker.mjs",
+  "contributes": {
+    "settings": [
+      {
+        "key": "browser",
+        "title": "Open review links in",
+        "type": "string",
+        "enum": ["orca", "system"],
+        "enumLabels": ["Orca browser", "System browser"],
+        "default": "orca",
+        "description": "Open review pages in this workspace. Shift-click a link to use your system browser once."
+      },
+      {
+        "key": "agent",
+        "title": "Review agent",
+        "type": "string",
+        "enum": ["codex", "claude", "gemini", "opencode"],
+        "enumLabels": ["Codex", "Claude Code", "Gemini CLI", "OpenCode"],
+        "default": "codex",
+        "description": "Start a new agent in the active workspace only after you confirm a review or explanation."
+      },
+      {
+        "key": "showSetup",
+        "title": "Show setup on launch",
+        "type": "boolean",
+        "default": true,
+        "description": "Show a one-time check of installed tools. You can reopen Setup from the inbox."
+      },
+      {
+        "key": "runtime",
+        "title": "CLI environment",
+        "type": "string",
+        "enum": ["auto", "local", "wsl"],
+        "enumLabels": ["Automatic", "This computer", "Windows Subsystem for Linux"],
+        "default": "auto",
+        "description": "On Windows, Automatic also checks WSL for installed tools. Use a specific environment to pin your accounts."
+      },
+      {
+        "key": "distribution",
+        "title": "WSL distribution",
+        "type": "string",
+        "default": "",
+        "maxLength": 128,
+        "description": "Optional installed distribution name. Required if multiple distributions are available and Orca cannot identify your workspace host."
+      },
+      {
+        "key": "glabPath",
+        "title": "GitLab CLI path",
+        "type": "string",
+        "default": "",
+        "description": "Absolute path to glab or glab.exe. Leave empty for automatic detection."
+      },
+      {
+        "key": "ghPath",
+        "title": "GitHub CLI path",
+        "type": "string",
+        "default": "",
+        "description": "Absolute path to gh or gh.exe. Leave empty for automatic detection."
+      },
+      {
+        "key": "gitPath",
+        "title": "Git path",
+        "type": "string",
+        "default": "",
+        "description": "Absolute path to git or git.exe for read-only workspace matching. Leave empty for automatic detection."
+      }
+    ],
+    "panels": [
+      {
+        "id": "review-desk",
+        "title": "Review Desk",
+        "icon": {
+          "path": "M3 7V5a2 2 0 0 1 2-2h10M7 9a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2zM10.5 14l2.5 2.5 4.5-5",
+          "mode": "stroke"
+        },
+        "entry": "src/panel.html",
+        "ui": "html"
+      }
+    ],
+    "customEditors": [
+      {
+        "id": "desk",
+        "title": "Review Desk",
+        "icon": "src/vendor/desk.png",
+        "filenames": ["Review Desk"],
+        "extensions": [
+          ".review-desk",
+          ".gitlab-desk",
+          ".github-desk"
+        ],
+        "frame": "isolated",
+        "entry": "src/panel.html",
+        "priority": "default"
+      }
+    ],
+    "newFiles": [
+      {
+        "id": "desk",
+        "title": "Review Desk",
+        "icon": "src/vendor/desk.png",
+        "extension": ".review-desk"
+      }
+    ],
+    "commands": [
+      {
+        "id": "openDesk",
+        "title": "Open Review Desk",
+        "when": "workspace"
+      }
+    ]
+  },
+  "icon": "src/vendor/desk.png",
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "Review Desk for GitLab and GitHub with an example merge request board in Orca."
+  },
+  "screenshots": [
+    {
+      "path": "assets/board.png",
+      "alt": "Sample GitLab board with columns for review requests, open changes, merge blockers and drafts.",
+      "caption": "Check your review queue and see what blocks a merge."
+    },
+    {
+      "path": "assets/inbox.png",
+      "alt": "GitHub pull requests grouped in one inbox with role filters, unread counts and CI checks.",
+      "caption": "Filter GitHub pull requests by role, repository, unread activity or CI results."
+    },
+    {
+      "path": "assets/review.png",
+      "alt": "A sample GitLab merge request with its description, reviewers, labels, pipeline and approval status.",
+      "caption": "Read the description and check the pipeline before opening the diff."
+    },
+    {
+      "path": "assets/plan.png",
+      "alt": "Terraform plan showing additions, updates and replacements across two example modules.",
+      "caption": "Explore Terraform resources by module with attribute values hidden."
+    }
+  ]
+}

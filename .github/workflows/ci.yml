@@ -1,0 +1,76 @@
+name: Review Desk
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  compatibility:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Test without a native helper or provider accounts
+        run: node --test src/*.test.mjs
+      - name: Check the optional native inbox reader
+        run: |
+          rustup component add rustfmt clippy
+          cargo fmt --manifest-path native/Cargo.toml --check
+          cargo test --locked --manifest-path native/Cargo.toml
+          cargo clippy --locked --manifest-path native/Cargo.toml --all-targets -- -D warnings
+      - name: Reproduce bundled assets
+        if: runner.os == 'Linux'
+        working-directory: build
+        run: |
+          npm ci --ignore-scripts
+          node build.mjs
+          diff -ru ../src/vendor vendor
+
+  orca:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          path: plugin
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Check out the official Orca validator
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: stablyai/orca
+          ref: 21ef88b11f00d7449a785fb6a77100f70c692bd1
+          path: orca
+          persist-credentials: false
+          sparse-checkout: |
+            config/scripts/plugin-authoring
+            src/main/plugins
+            src/packages/process-host
+            src/shared
+            src/renderer/src/i18n/locales
+      - name: Run Orca's manifest and artifact checks
+        working-directory: orca
+        run: |
+          npm install --prefix "$RUNNER_TEMP/validator" --no-package-lock --ignore-scripts esbuild@0.28.2 zod@4.6.7
+          ln -s "$RUNNER_TEMP/validator/node_modules" node_modules
+          mkdir -p node_modules/@orca
+          ln -s "$PWD/src/packages/process-host" node_modules/@orca/process-host
+          node_modules/.bin/esbuild src/packages/process-host/src/run-process.ts --platform=node --bundle --outfile=src/packages/process-host/dist/run-process.js
+          node config/scripts/plugin-authoring/content-validation/validate-plugin-files.mjs ../plugin
