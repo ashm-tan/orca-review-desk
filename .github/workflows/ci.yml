@@ -68,9 +68,9 @@ jobs:
       - name: Run Orca's manifest and artifact checks
         working-directory: orca
         run: |
-          npm install --prefix "$RUNNER_TEMP/validator" --no-package-lock --ignore-scripts esbuild@0.28.2 zod@4.6.7
+          npm install --prefix "$RUNNER_TEMP/validator" --no-package-lock --ignore-scripts esbuild@0.28.2 zod@4.6.7 yaml@2.9.1
           ln -s "$RUNNER_TEMP/validator/node_modules" node_modules
           mkdir -p node_modules/@orca
           ln -s "$PWD/src/packages/process-host" node_modules/@orca/process-host
           node_modules/.bin/esbuild src/packages/process-host/src/run-process.ts --platform=node --bundle --outfile=src/packages/process-host/dist/run-process.js
-          node config/scripts/plugin-authoring/content-validation/validate-plugin-files.mjs ../plugin
+          node --no-global-search-paths config/scripts/plugin-authoring/content-validation/validate-plugin-files.mjs ../plugin
