@@ -1,10 +1,12 @@
 {
+  "name": "review-desk-assets",
+  "private": true,
   "dependencies": {
     "@gitlab/svgs": "3.177.0",
     "@primer/octicons": "19.44.0",
     "@resvg/resvg-js": "2.6.2",
-    "dompurify": "^3.5.1",
-    "esbuild": "^0.27.7",
-    "marked": "^17.0.6"
+    "dompurify": "3.5.2",
+    "esbuild": "0.28.2",
+    "marked": "17.0.6"
   }
 }
